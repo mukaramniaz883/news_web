@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News by Mukaram</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1a1a2e;
+            --secondary-color: #16213e;
+            --accent-color: #0f3460;
+            --highlight-color: #e94560;
+            --text-color: #f1f1f1;
+            --card-bg: #1e2a47;
+            --hover-effect: rgba(233, 69, 96, 0.2);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            padding: 1.5rem 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+        }
+
+        .site-title {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(45deg, #fff, var(--highlight-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            position: relative;
+            display: inline-block;
+        }
+
+        .site-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 4px;
+            background: var(--highlight-color);
+            border-radius: 2px;
+        }
+
+        /* Navigation Styles */
+        nav {
+            background-color: var(--secondary-color);
+            padding: 0.8rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin: 0 0.8rem;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 0.8rem;
+            border-radius: 4px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--highlight-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--highlight-color);
+        }
+
+        .nav-links a.active {
+            color: var(--highlight-color);
+            background: rgba(233, 69, 96, 0.1);
+        }
+
+        .nav-links a.active::before {
+            width: 100%;
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .search-input {
+            padding: 0.6rem 1rem;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            outline: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-color);
+            width: 200px;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            background: rgba(255, 255, 255, 0.15);
+            width: 220px;
+        }
+
+        .search-btn {
+            padding: 0.6rem 1rem;
+            border: none;
+            border-radius: 0 30px 30px 0;
+            background: var(--highlight-color);
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .search-btn:hover {
+            background: #ff2e4d;
+        }
+
+        /* Main Content Styles */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--highlight-color);
+            display: inline-block;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .news-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2), 0 0 15px var(--hover-effect);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .news-card:hover .card-img {
+            transform: scale(1.05);
+        }
+
+        .img-container {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .category-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--highlight-color);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .card-title:hover {
+            color: var(--highlight-color);
+        }
+
+        .card-desc {
+            margin-bottom: 1.2rem;
+            color: #ccc;
+            flex-grow: 1;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            font-size: 0.85rem;
+            color: #aaa;
+        }
+
+        .read-more {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            background: transparent;
+            border: 2px solid var(--highlight-color);
+            color: var(--highlight-color);
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            margin-top: 1rem;
+            align-self: flex-start;
+        }
+
+        .read-more:hover {
+            background: var(--highlight-color);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(233, 69, 96, 0.3);
+        }
+
+        /* Loading Animation */
+        .loader-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 300px;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            border-top: 5px solid var(--highlight-color);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Error Message */
+        .error-message {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(233, 69, 96, 0.1);
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+
+        .error-message i {
+            font-size: 2.5rem;
+            color: var(--highlight-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Footer Styles */
+        footer {
+            background: var(--secondary-color);
+            padding: 2.5rem 0;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .copyright {
+            margin-top: 1.5rem;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            color: var(--text-color);
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--highlight-color);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links li {
+                margin: 0.3rem;
+            }
+
+            .search-container {
+                margin-top: 1rem;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .search-input {
+                width: 70%;
+            }
+
+            .site-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .site-title {
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <h1 class="site-title">News by Mukaram</h1>
+        <p>Stay updated with the latest happenings around the world</p>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#">World</a></li>
+                <li><a href="#">Technology</a></li>
+                <li><a href="#">Sports</a></li>
+                <li><a href="#">Entertainment</a></li>
+                <li><a href="#">Business</a></li>
+            </ul>
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Search news...">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h2 class="section-title">Top Headlines</h2>
+        
+        <div class="news-grid" id="news-container">
+            <!-- News cards will be dynamically inserted here -->
+            <div class="loader-container">
+                <div class="loader"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <p class="copyright">© 2025 Mukaram News | Powered by AI</p>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const newsContainer = document.getElementById('news-container');
+        const navLinks = document.querySelectorAll('.nav-links a');
+        const searchInput = document.querySelector('.search-input');
+        const searchBtn = document.querySelector('.search-btn');
+
+        // API Key (Note: In a real application, this should be secured and not exposed in frontend code)
+        const API_KEY = 'a9e13a1e8c3946c6a7e5d391a26c4a4d'; // This is a demo key - you'll need to replace it with your own from NewsAPI.org
+        const API_URL = `https://newsapi.org/v2/top-headlines?country=us&apiKey=${API_KEY}`;
+
+        // Categories
+        const categories = ['world', 'technology', 'sports', 'entertainment', 'business'];
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', init);
+
+        function init() {
+            fetchNews();
+            setupEventListeners();
+        }
+
+        function setupEventListeners() {
+            // Navigation category clicks
+            navLinks.forEach((link, index) => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    // Update active class
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                    
+                    // Fetch news based on category
+                    if (index === 0) {
+                        fetchNews(); // Home - all categories
+                    } else {
+                        fetchNewsByCategory(categories[index - 1]);
+                    }
+                });
+            });
+            
+            // Search functionality
+            searchBtn.addEventListener('click', performSearch);
+            searchInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+        }
+
+        function fetchNews() {
+            showLoading();
+            
+            // In a real application, we would fetch from the API
+            // For demo purposes, we'll use mock data
+            setTimeout(() => {
+                displayNews(getMockNewsData());
+            }, 1000);
+        }
+
+        function fetchNewsByCategory(category) {
+            showLoading();
+            
+            // In a real application, we would fetch from the API with category parameter
+            // For demo purposes, we'll use filtered mock data
+            setTimeout(() => {
+                const newsData = getMockNewsData().filter(news => 
+                    news.category.toLowerCase() === category.toLowerCase()
+                );
+                displayNews(newsData);
+            }, 1000);
+        }
+
+        function performSearch() {
+            const query = searchInput.value.trim();
+            if (query === '') return;
+            
+            showLoading();
+            
+            // In a real application, we would fetch from the API with search query
+            // For demo purposes, we'll use filtered mock data
+            setTimeout(() => {
+                const newsData = getMockNewsData().filter(news => 
+                    news.title.toLowerCase().includes(query.toLowerCase()) || 
+                    news.description.toLowerCase().includes(query.toLowerCase())
+                );
+                displayNews(newsData);
+                
+                // Update page title to reflect search
+                document.querySelector('.section-title').textContent = `Search Results for "${query}"`;
+            }, 1000);
+        }
+
+        function displayNews(newsData) {
+            // Clear the container
+            newsContainer.innerHTML = '';
+            
+            if (newsData.length === 0) {
+                newsContainer.innerHTML = `
+                    <div class="error-message">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <h3>No news articles found</h3>
+                        <p>Please try a different search term or category</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Create news cards
+            newsData.forEach(article => {
+                const newsCard = document.createElement('div');
+                newsCard.className = 'news-card';
+                newsCard.innerHTML = `
+                    <div class="img-container">
+                        <img src="${article.urlToImage}" alt="${article.title}" class="card-img">
+                        <span class="category-tag">${article.category}</span>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">${article.title}</h3>
+                        <p class="card-desc">${article.description}</p>
+                        <div class="card-meta">
+                            <span>${formatDate(article.publishedAt)}</span>
+                            <span>${article.source.name}</span>
+                        </div>
+                        <a href="${article.url}" target="_blank" class="read-more">Read More</a>
+                    </div>
+                `;
+                newsContainer.appendChild(newsCard);
+            });
+        }
+
+        function showLoading() {
+            newsContainer.innerHTML = `
+                <div class="loader-container">
+                    <div class="loader"></div>
+                </div>
+            `;
+        }
+
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString(undefined, options);
+        }
+
+        // Mock data function for demonstration
+        function getMockNewsData() {
+            return [
+                {
+                    title: "New Breakthrough in Renewable Energy Technology",
+                    description: "Scientists have developed a new solar panel technology that increases efficiency by 40%, promising a greener future.",
+                    urlToImage: "https://images.unsplash.com/photo-1509391366360-2e959784a276?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
+                    publishedAt: "2023-07-15T10:00:00Z",
+                    category: "Technology",
+                    source: { name: "Science Daily" },
+                    url: "#"
+                },
+                {
+                    title: "International Summit Addresses Climate Change",
+                    description: "World leaders gather to discuss urgent actions needed to combat climate change and reduce global carbon emissions.",
+                    urlToImage: "https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
+                    publishedAt: "2023-07-14T15:30:00Z",
+                    category: "World",
+                    source: { name: "Global News" },
+                    url: "#"
+                },
+                {
+                    title: "Stock Markets Reach Record Highs",
+                    description: "Global stock markets surge as economic recovery continues to exceed expectations following recent challenges.",
+                    urlToImage: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
+                    publishedAt: "2023-07-14T12:45:00Z",
+                    category: "Business",
+                    source: { name: "Financial Times" },
+                    url: "#"
+                },
+                {
+                    title: "National Team Wins International Championship",
+                    description: "After a thrilling final match, the national team brings home the trophy for the first time in 20 years.",
+                    urlToImage: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
+                    publishedAt: "2023-07-13T20:15:00Z",
+                    category: "Sports",
+                    source: { name: "Sports Network" },
+                    url: "#"
+                },
+                {
+                    title: "Award-Winning Film Director Announces New Project",
+                    description: "The acclaimed director reveals details about an upcoming film that promises to push creative boundaries.",
+                    urlToImage: "https://images.unsplash.com/photo-1489599102910-59206b8ca314?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto-format&fit=crop&w=1200&q=80",
+                    publishedAt: "2023-07-13T09:30:00Z",
+                    category: "Entertainment",
+                    source: { name: "Entertainment Weekly" },
+                    url: "#"
+                },
+                {
+                    title: "Tech Giant Unveils Revolutionary Smartphone",
+                    description: "The latest smartphone features groundbreaking technology that could change the mobile industry forever.",
+                    urlToImage: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
+                    publishedAt: "2023-07-12T14:20:00Z",
+                    category: "Technology",
+                    source: { name: "Tech Review" },
+                    url: "#"
+                }
+            ];
+        }
+    </script>
+</body>
+</html>
